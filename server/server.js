@@ -9,12 +9,18 @@ dotenv.config();
 connectDB();
 
 const app = express();
-app.use(express.json());
-app.use(cors());
+app.use(express.json()); //convert json into javascript objects 
+app.use(cors(
+  {
+    origin: process.env.CLIENT_URL
+  }
+));
 
+//register routes
 app.use('/api/auth', authRoutes);
-app.use('/api/snippets', snippetRoutes);   // ← new line
+app.use('/api/snippets', snippetRoutes);  
 
+//root route to check if server is running
 app.get('/', (req, res) => {
   res.json({ message: 'Server is running!' });
 });
